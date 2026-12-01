@@ -34,7 +34,7 @@ AgentForge is being developed in small, verifiable milestones. Checkboxes descri
 - [x] Add JSON input-file support and a reproducible synthetic CRM lead-pipeline case study.
 - [x] Add deterministic CRM pipeline metrics with configurable won/lost stages, closed-lead win rate, pipeline values, and stage/source breakdowns.
 - [x] Publish the static GitHub Pages project site from the repository's `/docs` directory.
-- [ ] Run and record a live provider-backed model/tool smoke test using a locally configured API key.
+- [ ] Complete and record a live provider-backed model/tool smoke test when API credits are available. The 2026-12-01 GitHub Actions attempt confirmed the `OPENAI_API_KEY` secret was present and reached OpenAI, but the API returned HTTP 429 because the account has no credits remaining.
 
 ### v0.3 validation / release gate
 - [x] Local no-key execution paths and commands documented.
@@ -42,8 +42,8 @@ AgentForge is being developed in small, verifiable milestones. Checkboxes descri
 - [x] Default-deny permission behavior documented and covered by tests.
 - [x] CI workflow runs tests, vet, and CLI build without paid model calls.
 - [x] Public GitHub Pages site deployed.
-- [ ] Confirm a real model response that requests a registered tool, passes validation and permission checks, executes, and returns a final response.
-- [ ] Record provider/model/date and outcome of the live smoke test; do not publish credentials or sensitive output.
+- [ ] Confirm a real model response that requests a registered tool, passes validation and permission checks, executes, and returns a final response. Attempted 2026-12-01; blocked by OpenAI API account credits (HTTP 429), not by missing GitHub secret.
+- [ ] Once billing is available, rerun the smoke test and record provider/model/date and outcome; do not publish credentials or sensitive output. Current attempt: OpenAI `gpt-4.1-mini`, 2026-12-01, HTTP 429 — no API credits remaining.
 - [ ] Tag a release candidate only after the live validation gate is complete.
 
 ## v0.4 — AI Sales Operations Assistant (implemented; live workspace workflow verified)
@@ -112,7 +112,7 @@ AgentForge is being developed in small, verifiable milestones. Checkboxes descri
 
 ---
 
-Last reviewed: 2026-11-12
+Last reviewed: 2026-12-01
 
 ## Current direction
 
@@ -128,3 +128,8 @@ Last reviewed: 2026-11-12
 ## Maintenance review — 2026-11-27
 
 Reconciled milestone checkboxes with the current implementation. Fixture-backed evaluation, fake-provider model-loop tests, the reproducible CLI demo, and authenticated live API report generation are complete. Only genuine portfolio capture and the live provider-backed smoke test remain open for v0.4. Automated fake-provider tests do not satisfy the live-provider release gate.
+
+
+## Live provider validation update — 2026-12-01
+
+The manual GitHub Actions smoke test was dispatched from `main` with model `gpt-4.1-mini`. The workflow confirmed the `OPENAI_API_KEY` secret was configured and reached the OpenAI API. The request failed with HTTP 429 because the API account has no credits remaining. The live model/tool round-trip is therefore **attempted but blocked by billing**, not passed. No code change or paid usage is required to continue using the no-key CLI demo, automated fake-provider tests, or deployed read-only workspace. Resume this release gate only if API credits become available.
