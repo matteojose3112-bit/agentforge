@@ -70,6 +70,7 @@ func run(args []string, out *os.File) error {
 		return err
 	}
 	registeredTools := []agent.Tool{tools.Echo{}, tools.TextAnalyze{}, tools.CSVAnalyze{}, tools.CSVInspect{}, tools.LeadPipelineAnalyze{}, tools.SalesOpsReport{}}
+	agentTools := []agent.Tool{tools.AgentEcho{}, tools.TextAnalyze{}, tools.CSVAnalyze{}, tools.CSVInspect{}, tools.LeadPipelineAnalyze{}, tools.SalesOpsReport{}}
 	if *agentMode {
 		if strings.TrimSpace(*prompt) == "" {
 			return fmt.Errorf("missing -prompt for agent mode")
@@ -87,7 +88,7 @@ func run(args []string, out *os.File) error {
 				allow[permission] = true
 			}
 		}
-		runner, err := agent.NewAgent(provider, *model, allow, 5, registeredTools...)
+		runner, err := agent.NewAgent(provider, *model, allow, 5, agentTools...)
 		if err != nil {
 			return err
 		}
