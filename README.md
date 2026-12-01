@@ -4,13 +4,13 @@
 
 > **Live project site:** [AgentForge on GitHub Pages](https://matteojose3112-bit.github.io/agentforge/) · **Repository:** [GitHub](https://github.com/matteojose3112-bit/agentforge)
 
-> **Project status:** v0.4 read-only Sales Operations workflow implemented and API deployed on Render Free. Early-stage developer project; not production-ready. Authenticated CSV inspection and sales report generation are verified end to end through the deployed workspace; the live model/tool workflow still requires validation.
+> **Project status:** v0.4 read-only Sales Operations workflow implemented and API deployed on Render Free. Early-stage developer project; not production-ready. Authenticated CSV inspection and sales report generation are verified end to end through the deployed workspace. The live provider smoke test was attempted but is currently blocked by the OpenAI API account having no available credits; no successful live model/tool cycle is claimed.
 
 AgentForge keeps orchestration in Go and puts model providers behind a small interface. Models can request capabilities, but only tools explicitly registered by the application can execute, and permissions are denied unless explicitly granted.
 
 ## Current project status
 
-The v0.4.0 development runtime and read-only Sales Operations workflow are implemented. The guided workspace is connected to a deployed Go HTTP API on Render Free. Both authenticated CSV inspection and sales report generation have been exercised successfully from the GitHub Pages workspace against the live Go runtime. Fake-provider agent-loop tests exercise CSV inspection and report tool calls, tool-result handoff, final responses, and report-permission denial without paid API calls. A live model/provider cycle remains a separate validation item.
+The v0.4.0 development runtime and read-only Sales Operations workflow are implemented. The guided workspace is connected to a deployed Go HTTP API on Render Free. Both authenticated CSV inspection and sales report generation have been exercised successfully from the GitHub Pages workspace against the live Go runtime. Fake-provider agent-loop tests exercise CSV inspection and report tool calls, tool-result handoff, final responses, and report-permission denial without paid API calls. A live model/provider cycle remains a separate validation item. The first GitHub Actions live smoke-test attempt reached the OpenAI API with the configured `OPENAI_API_KEY` but returned HTTP 429 because the API account has no credits remaining. This is a billing/quota blocker, not a missing GitHub secret or a demonstrated runtime regression. The test can be rerun if API credits are added; paid API usage is optional for the current no-key demos, deterministic tools, tests, and deployed read-only workspace.
 
 **What is verified:** local tool execution paths, deterministic analysis tools, fake-provider model/tool loop tests, provider adapter tests using a local HTTP test server, and CI checks that do not require paid model API calls. The Render deployment is live; `/healthz` returns HTTP 200, while unauthenticated requests to `/api/inspect` and `/api/report` return HTTP 401.
 
@@ -223,3 +223,10 @@ Added [docs/CLI_DEMO.md](docs/CLI_DEMO.md), a no-key walkthrough that builds and
 ## Documentation maintenance — 2026-11-27
 
 The v0.4 workflow status is synchronized with the roadmap: synthetic evaluation fixtures, fake-provider regression coverage, the no-key CLI demo, and authenticated live API inspection/report generation are implemented and verified. The live provider-backed model/tool smoke test and portfolio screenshots remain outstanding. The API remains read-only; production readiness is not claimed.
+
+
+## Live provider smoke-test status — 2026-12-01
+
+The manual GitHub Actions provider smoke test was attempted on `main` using `gpt-4.1-mini`. The workflow confirmed that the `OPENAI_API_KEY` repository secret was present and reached the OpenAI Responses API, which returned HTTP 429: the API account has no credits remaining. The credential wiring and workflow preflight therefore passed, but the model/tool round-trip did not complete. This is recorded as **blocked by API billing/credits**, not as a passing live test.
+
+No API credits are required to use the deterministic CLI demos, run the automated fake-provider test suite, or use the deployed read-only CSV inspection and sales report workspace. Live provider validation remains optional and can be resumed if API billing is enabled. The legacy `AGENTFORGE` repository secret should only be removed after a successful run confirms that `OPENAI_API_KEY` is the sole required credential.
