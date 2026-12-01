@@ -4,6 +4,12 @@ All notable changes to AgentForge are documented here.
 
 ## [Unreleased]
 
+### Live provider smoke-test attempt — 2026-12-01
+- Configured the repository's `OPENAI_API_KEY` Actions secret and manually ran the live provider smoke workflow on `main` with `gpt-4.1-mini`.
+- Confirmed the workflow preflight detected the credential and the request reached the OpenAI API.
+- The provider returned HTTP 429 because the API account has no credits remaining; the model/tool round-trip did not complete.
+- Recorded live provider validation as attempted but blocked by API billing, not as a code failure or successful test. The deterministic no-key demos, fake-provider tests, and deployed read-only workspace remain usable without API credits.
+
 ### Version metadata alignment — 2026-11-12
 - Updated the CLI's default development version to `0.4.0-dev` to distinguish the current v0.4 implementation from the earlier v0.3.0 release.
 - Updated the CLI version regression test and documented `0.4.0` as the intended release-build version; no release tag or published release is implied.
