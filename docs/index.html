@@ -48,12 +48,12 @@
       <div>
         <div class="eyebrow">Open-source · Go · AI tooling</div>
         <h1>Useful AI agents.<br>Explicit control.</h1>
-        <p class="lead">AgentForge is a lightweight Go runtime for model-driven tool execution. It gives AI models a controlled way to use practical business tools—with bounded execution, validated inputs, and permissions that default to deny.</p>
+        <p class="lead">AgentForge is a Go runtime for controlled AI tool execution, with a read-only Sales Operations workflow for inspecting CRM exports and generating repeatable reports. Its guided browser workspace connects to a protected API, while bounded execution, validated inputs, and default-deny permissions keep the runtime explicit and testable.</p>
         <div class="actions">
           <a class="btn primary" href="workspace.html">Explore the agent workspace ↗</a>
           <a class="btn secondary" href="#demo">Run the CLI demo</a>
         </div>
-        <div class="status"><span class="dot"></span> Early-stage developer project · v0.3.0</div>
+        <div class="status"><span class="dot"></span> Early-stage developer project · v0.4.0 development</div>
       </div>
       <div class="terminal" aria-label="Example AgentForge command and structured result">
         <div class="termhead"><span class="orb"></span><span class="orb"></span><span class="orb"></span><span style="margin-left:7px">agentforge / local run</span></div>
@@ -109,6 +109,8 @@
           <div class="tool"><div class="toolcode">text_analyze</div><div><strong>Text analysis</strong><p>Word, Unicode character, line, and estimated reading-time metrics.</p></div></div>
           <div class="tool"><div class="toolcode">csv_analyze</div><div><strong>CSV profiling</strong><p>Rows, columns, missing cells, and numeric-column summaries.</p></div></div>
           <div class="tool"><div class="toolcode">lead_pipeline_analyze</div><div><strong>CRM pipeline analysis</strong><p>Won/lost/open counts, closed-lead win rate, estimated values, and stage/source breakdowns.</p></div></div>
+          <div class="tool"><div class="toolcode">csv_inspect</div><div><strong>CSV inspection</strong><p>Column headers, missing-value counts, and sample values to support operator-confirmed field mapping.</p></div></div>
+          <div class="tool"><div class="toolcode">sales_ops_report</div><div><strong>Sales Operations report</strong><p>Deterministic pipeline metrics, data-quality signals, observations, and rule-based follow-up priorities.</p></div></div>
         </div>
       </div>
     </section>
@@ -141,17 +143,17 @@ go run ./cmd/agentforge -tool lead_pipeline_analyze -input-file examples/lead_pi
         <div>
           <div class="eyebrow">Project status</div><h2>Built in the open.</h2>
           <p class="sub">AgentForge is an evolving developer project, currently focused on a dependable tool runtime and business-relevant examples.</p>
-          <ul class="list"><li>Go runtime and CLI</li><li>OpenAI Responses API adapter</li><li>Default-deny tool permissions</li><li>Automated tests, vet, and CI build</li><li>Local business-data analysis examples</li></ul>
+          <ul class="list"><li>Go runtime and CLI with a provider interface</li><li>Read-only Sales Operations workflow and synthetic evaluation fixtures</li><li>Guided browser workspace on GitHub Pages</li><li>Protected Go HTTP API deployed on Render</li><li>Fake-provider model-loop tests and standard CI</li></ul>
         </div>
         <div class="card">
           <h3>What it is — and isn't</h3>
           <p>AgentForge demonstrates controlled model-to-tool orchestration and deterministic local analysis. It is an early-stage foundation, not a production-ready autonomous platform.</p>
-          <ul class="list"><li>Live model/API smoke test remains a separate setup step.</li><li>No persistent task history or workflow scheduler yet.</li><li>Application permissions do not replace sandboxing or security review.</li></ul>
+          <ul class="list"><li>Live provider-backed model/tool smoke test remains a separate setup step.</li><li>No persistent task history or workflow scheduler yet.</li><li>Application permissions do not replace sandboxing or security review.</li></ul>
           <div class="actions"><a class="btn primary" href="https://github.com/matteojose3112-bit/agentforge">View source on GitHub ↗</a><a class="btn secondary" href="https://github.com/matteojose3112-bit/agentforge/blob/main/docs/DEMO.md">Demo guide</a></div>
         </div>
       </div>
     </section>
   </main>
-  <footer class="wrap footer"><span>AgentForge · Open-source project · v0.3.0</span><span><a href="https://github.com/matteojose3112-bit/agentforge">GitHub repository ↗</a> · Built with Go</span></footer>
+  <footer class="wrap footer"><span>AgentForge · Open-source project · v0.4.0 development</span><span><a href="https://github.com/matteojose3112-bit/agentforge">GitHub repository ↗</a> · Built with Go</span></footer>
 </body>
 </html>
