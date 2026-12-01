@@ -1,129 +1,87 @@
-# Portfolio demonstration: CRM lead pipeline snapshot
+# Portfolio case study: read-only Sales Operations reporting
+
+## Overview
+
+AgentForge demonstrates how a controlled Go runtime can turn a synthetic CRM export into a repeatable Sales Operations snapshot. The workflow is designed for an operations coordinator preparing a weekly pipeline review: inspect the data, confirm the field mapping, then generate a deterministic report with data-quality signals and conservative follow-up prompts.
+
+The example uses fictional records only. It does not connect to a live CRM, contact leads, or modify source data.
 
 ## Business scenario
 
-A small service business exports its leads from a CRM before a weekly operations review. The operations coordinator needs a quick, repeatable check of the file structure, missing data, and numeric fields before building a report.
+A small service business exports its leads before a weekly review. The coordinator needs to understand:
 
-This example uses a fictional dataset. It contains eight leads across three sources, several pipeline stages, estimated values, response-time measurements, and assigned owners.
+- How many leads are in the pipeline and how they are distributed across won, lost, and open outcomes
+- The closed-lead win rate, using won leads divided by all closed leads
+- The value represented by open opportunities
+- Whether key stage, value, or source fields are missing
+- Which areas merit an operator's attention before the review
 
-## Run it locally
+The workflow separates calculated facts from rule-based prompts. It does not infer why a lead was lost, forecast revenue, benchmark performance, or rank individual leads.
 
-Requirements: Go 1.23 or newer. No API key, external service, or paid model usage is required.
+## Demonstration workflow
+
+1. **Inspect the CSV.** The operator supplies a CRM export. AgentForge returns its columns, row counts, missing-value counts, and sample values.
+2. **Review and confirm mappings.** The operator checks which source columns represent stage, estimated value, and source. Inspection does not silently trigger report generation.
+3. **Generate a separate report.** The operator supplies the CSV again with the confirmed mappings. The report tool calculates pipeline metrics and adds conservative review prompts.
+4. **Compare scenarios.** The same report capability runs against four checked-in synthetic fixtures: healthy, weak, incomplete, and edge-case pipelines.
+
+The inspection and report steps are separate. In the guided agent workflow, the runtime enforces a new-user-turn checkpoint after inspection before report generation. The local CLI is stateless, so the operator supplies the input again for the report run.
+
+## Reproduce the demo
+
+Requirements: Go 1.23 or newer. No API key, model call, external service, or paid model usage is required.
 
 From the repository root:
 
 ```bash
-go run ./cmd/agentforge -tool csv_analyze -input-file examples/lead_pipeline.json
+go test ./...
+go vet ./...
+go run ./cmd/agentforge -tool csv_inspect -input-file examples/evaluations/inspection_input.json
+go run ./cmd/agentforge -tool sales_ops_report -input-file examples/evaluations/healthy_pipeline.json
+go run ./cmd/agentforge -tool sales_ops_report -input-file examples/evaluations/weak_pipeline.json
+go run ./cmd/agentforge -tool sales_ops_report -input-file examples/evaluations/incomplete_pipeline.json
+go run ./cmd/agentforge -tool sales_ops_report -input-file examples/evaluations/edge_case_pipeline.json
 ```
 
-The input file is JSON containing the CSV payload. The CLI passes it through the same registered tool runner used by the other direct-mode tools.
+The four report fixtures and their deterministic acceptance criteria are documented in [SALES_OPS_EVALUATION.md](SALES_OPS_EVALUATION.md). A shorter command-by-command walkthrough is available in [CLI_DEMO.md](CLI_DEMO.md).
 
-## Expected result
+## Example result: healthy pipeline
 
-```json
-{
-  "rows": 8,
-  "columns": 6,
-  "column_names": [
-    "lead_id",
-    "source",
-    "stage",
-    "estimated_value",
-    "days_to_first_response",
-    "owner"
-  ],
-  "missing_values": 2,
-  "numeric_columns": [
-    {
-      "column": "estimated_value",
-      "non_empty_values": 7,
-      "min": 4200,
-      "max": 15000,
-      "mean": 9100
-    },
-    {
-      "column": "days_to_first_response",
-      "non_empty_values": 7,
-      "min": 1,
-      "max": 5,
-      "mean": 2.5714285714285716
-    }
-  ]
-}
-```
+The healthy synthetic fixture contains six leads:
 
-## What the result tells an operator
+| Metric | Result |
+| --- | ---: |
+| Total leads | 6 |
+| Won | 2 |
+| Lost | 1 |
+| Open | 3 |
+| Closed | 3 |
+| Win rate (won / closed) | 66.7% |
+| Open pipeline value | 40,000 |
+| Missing statuses / values / sources | 0 / 0 / 0 |
 
-- The export contains **8 lead records** and **6 columns**.
-- There are **2 missing cells** to investigate before relying on the full dataset.
-- Seven leads have a numeric estimated value. Their mean is **9,100**, with a range from **4,200 to 15,000**.
-- Seven leads have a numeric first-response measurement. Their mean is approximately **2.57 days**, with a range from **1 to 5 days**.
+The report includes the calculated values, observations, rule-based review prompts, and explicit limitations. The other fixtures exercise a weaker observed win rate, incomplete CRM fields, and an empty/header-only edge case.
 
-These are descriptive data-quality and numeric summaries, not CRM performance conclusions. The tool does not infer conversion rates, pipeline probability, revenue, or service-level compliance from column names.
+## What this demonstrates
 
-## What this demonstrates technically
+- **Business analysis:** pipeline counts, closed-lead win rate, open pipeline value, and data completeness
+- **Data handling:** CSV inspection, explicit column mapping, and validation before analysis
+- **Workflow design:** separate inspection and reporting steps with an enforced checkpoint in agent mode
+- **Reliable execution:** deterministic tool outputs, bounded inputs, schema validation, and regression fixtures
+- **AI safety boundaries:** tools are registered by the application and require explicit permissions; the report capability is read-only
 
-1. A user can provide a JSON input file instead of manually escaping a CSV string in a shell command.
-2. The CLI resolves a registered capability through the typed tool runner.
-3. The CSV tool enforces input, row, and column limits; validates UTF-8, headers, and row shape; and parses quoted CSV fields.
-4. The result is deterministic JSON that can be inspected, tested, or passed to a model-backed workflow. The CRM-specific tool can also calculate funnel counts, win rate, and value totals when the stage and value columns are mapped explicitly.
-5. In agent mode, the same capability is exposed only when the application grants `tool.csv.analyze`.
+## Architecture and verification boundary
 
-## Scope and safety
+AgentForge is a Go runtime with a provider interface, typed tool registry, input validation, explicit permission allow-list, and bounded execution. The v0.4 Sales Operations workflow is exposed through a protected Go HTTP API and a guided GitHub Pages workspace.
 
-- The dataset is synthetic and contains no customer information.
-- The tool is read-only; it does not modify a CRM or source file.
-- This local demonstration does not call a model API.
-- Do not use real customer or other sensitive records in a public portfolio demo.
-- AgentForge permissions are application-level controls, not operating-system sandboxing.
+The repository documents successful authenticated CSV inspection and report generation through the deployed workspace, along with fake-provider tests for the agent/tool loop. Standard Go CI and GitHub Pages deployment are independently verified by GitHub Actions.
 
-## Current limitations
+A live model/provider tool cycle remains a separate validation item and requires a configured API credential and supported model. The deterministic CLI fixture demo does not prove live provider integration, persistent conversations, durable approvals, production readiness, or real-world business impact.
 
-These are small, deterministic data-profiling and pipeline-summary examples. They are not a complete CRM analytics product, do not persist runs, and do not forecast future revenue or infer stage probabilities. A live model-backed tool cycle remains a separate validation step requiring a locally configured API key and a model ID supported by that API account.
+## Responsible presentation
 
-
-## Business-specific pipeline metrics
-
-The same sample export can be passed to the CRM-specific analysis tool. Its input explicitly maps the CRM stage and estimated-value columns and declares which stages count as won or lost:
-
-```bash
-go run ./cmd/agentforge -tool lead_pipeline_analyze -input-file examples/lead_pipeline_analysis.json
-```
-
-Expected key metrics:
-
-```json
-{
-  "total_leads": 8,
-  "won_leads": 1,
-  "lost_leads": 1,
-  "open_leads": 6,
-  "closed_leads": 2,
-  "win_rate_percent": 50,
-  "missing_statuses": 0,
-  "missing_values": 1,
-  "missing_sources": 0,
-  "total_estimated_value": 63700,
-  "open_pipeline_value": 44500,
-  "won_value": 4200,
-  "lost_value": 15000
-}
-```
-
-The win rate is calculated as won leads divided by closed leads (won + lost), not won leads divided by all leads. Open pipeline value includes only records with a non-empty status that is not mapped as won or lost. Values with missing statuses contribute to total estimated value but are not assigned to an outcome bucket.
-
-The tool defaults to common status labels (`won`, `closed won`, `lost`, and `closed lost`) when the `won_statuses` and `lost_statuses` arrays are empty; pass explicit arrays for a CRM's own terminology. Status matching is case-insensitive. Set `source_column` to an empty string to skip source breakdown; missing-source counts are only meaningful when a source column is configured.
-
-This adds a real operational calculation to the generic CSV profile: an operator can inspect both data completeness and a basic funnel snapshot before a weekly review. It remains a deterministic summary, not a forecast or a substitute for validating the CRM's stage definitions and financial data.
-
-## Sales operations report
-
-The first v0.4 workflow composes the pipeline analyzer into a concise, read-only operations report:
-
-```bash
-go run ./cmd/agentforge -tool sales_ops_report -input-file examples/sales_ops_snapshot.json
-```
-
-The report carries forward the calculated lead counts, closed-lead win rate, open pipeline value, and missing-field counts. It adds plain-language observations and rule-based review actions for open leads, incomplete stage/value/source data, and closed outcomes. Its limitations are included in the JSON output: it describes one supplied snapshot, does not forecast or benchmark performance, does not rank individual leads, and does not modify a CRM or contact customers.
-
-The example input is synthetic. The report's recommendations are deliberately conservative prompts for an operator to investigate, not claims that a particular business process is failing.
+- All included records are synthetic; do not substitute real customer or confidential CRM data in a public demo.
+- Metrics describe only the supplied snapshot and depend on the operator's stage and value mappings.
+- Recommendations are prompts for human review, not claims that a business process is failing.
+- The workflow is read-only and does not update a CRM or contact customers.
+- AgentForge is an early-stage developer project, not a production-ready CRM analytics product.
