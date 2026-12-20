@@ -230,3 +230,8 @@ The v0.4 workflow status is synchronized with the roadmap: synthetic evaluation 
 The manual GitHub Actions provider smoke test was attempted on `main` using `gpt-4.1-mini`. The workflow confirmed that the `OPENAI_API_KEY` repository secret was present and reached the OpenAI Responses API, which returned HTTP 429: the API account has no credits remaining. The credential wiring and workflow preflight therefore passed, but the model/tool round-trip did not complete. This is recorded as **blocked by API billing/credits**, not as a passing live test.
 
 No API credits are required to use the deterministic CLI demos, run the automated fake-provider test suite, or use the deployed read-only CSV inspection and sales report workspace. Live provider validation remains optional and can be resumed if API billing is enabled. The legacy `AGENTFORGE` repository secret should only be removed after a successful run confirms that `OPENAI_API_KEY` is the sole required credential.
+
+
+## Maintenance review — 2026-12-20
+
+The deployed Go API and read-only Sales Operations workspace remain bounded by explicit tool registration, default-deny permissions, and authenticated access. Deterministic CSV inspection/report generation and fake-provider loop tests are documented as verified; a live provider-backed model/tool cycle is still blocked by the OpenAI API account's unavailable credits. No production-readiness claim is made.
