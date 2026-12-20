@@ -133,3 +133,11 @@ Reconciled milestone checkboxes with the current implementation. Fixture-backed 
 ## Live provider validation update — 2026-12-01
 
 The manual GitHub Actions smoke test was dispatched from `main` with model `gpt-4.1-mini`. The workflow confirmed the `OPENAI_API_KEY` secret was configured and reached the OpenAI API. The request failed with HTTP 429 because the API account has no credits remaining. The live model/tool round-trip is therefore **attempted but blocked by billing**, not passed. No code change or paid usage is required to continue using the no-key CLI demo, automated fake-provider tests, or deployed read-only workspace. Resume this release gate only if API credits become available.
+
+
+## Maintenance follow-up — 2026-12-20
+
+- [x] Retain the current read-only Sales Operations workflow and default-deny tool permission model.
+- [ ] Re-run the provider smoke test only when API credits are available; paid provider use is not required for deterministic demos or tests.
+- [ ] Keep conversation persistence, durable approvals, scheduled workflows, and production security review as future milestones.
+- [ ] Continue to distinguish authenticated deterministic tool verification from a live model/provider cycle.
