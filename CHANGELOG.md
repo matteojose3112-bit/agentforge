@@ -131,3 +131,9 @@ All notable changes to AgentForge are documented here.
 - Reconciled README and roadmap with completed v0.4 synthetic evaluation, fake-provider model-loop regression coverage, the no-key CLI demo, and authenticated live API report generation.
 - Kept the live provider-backed model/tool smoke test and portfolio screenshots outstanding.
 - Clarified that deployed API workflows remain read-only and production readiness is not claimed.
+
+
+## 2026-12-20 — Runtime boundary review
+
+- Reconciled the current release notes around the deployed authenticated read-only Sales Operations workflow and deterministic CSV/report tools.
+- Kept live provider-backed execution explicitly unverified because the connected API account has no available credits; no runtime behavior or deployment was changed in this documentation review.
