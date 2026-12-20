@@ -4,6 +4,10 @@ All notable changes to AgentForge are documented here.
 
 ## [Unreleased]
 
+### Security hardening — 2026-12-20
+- Rendered workspace activity-log messages as text nodes instead of interpolating them into HTML, preventing error or status strings from being interpreted as markup.
+
+
 ### Live provider smoke-test attempt — 2026-12-01
 - Configured the repository's `OPENAI_API_KEY` Actions secret and manually ran the live provider smoke workflow on `main` with `gpt-4.1-mini`.
 - Confirmed the workflow preflight detected the credential and the request reached the OpenAI API.
