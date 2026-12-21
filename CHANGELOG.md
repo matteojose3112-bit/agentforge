@@ -141,3 +141,12 @@ All notable changes to AgentForge are documented here.
 
 - Reconciled the current release notes around the deployed authenticated read-only Sales Operations workflow and deterministic CSV/report tools.
 - Kept live provider-backed execution explicitly unverified because the connected API account has no available credits; no runtime behavior or deployment was changed in this documentation review.
+
+
+## Maintenance review — 2026-12-21
+
+- Reviewed the current Go CLI, bounded agent loop, OpenAI Responses adapter, HTTP API, Render configuration, and CI workflow.
+- Current `main` CI, Go tests, `go vet`, CLI build, workspace JavaScript syntax check, and API build are passing on `52e8a415`.
+- The deployed Sales Operations endpoints remain bearer-protected and read-only; the live model/provider round-trip remains blocked by API account credits, while deterministic tools and fake-provider tests remain available.
+- Two GitHub Actions dependency update PRs remain open for review. No dependency PR was merged and no production service configuration or data was changed.
+- No additional application-code change was justified by this review; retain the bounded tool surface rather than adding complexity.
