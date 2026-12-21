@@ -141,3 +141,12 @@ The manual GitHub Actions smoke test was dispatched from `main` with model `gpt-
 - [ ] Re-run the provider smoke test only when API credits are available; paid provider use is not required for deterministic demos or tests.
 - [ ] Keep conversation persistence, durable approvals, scheduled workflows, and production security review as future milestones.
 - [ ] Continue to distinguish authenticated deterministic tool verification from a live model/provider cycle.
+
+
+## Maintenance review — 2026-12-21
+
+- Reviewed the current Go CLI, bounded agent loop, OpenAI Responses adapter, HTTP API, Render configuration, and CI workflow.
+- Current `main` CI, Go tests, `go vet`, CLI build, workspace JavaScript syntax check, and API build are passing on `52e8a415`.
+- The deployed Sales Operations endpoints remain bearer-protected and read-only; the live model/provider round-trip remains blocked by API account credits, while deterministic tools and fake-provider tests remain available.
+- Two GitHub Actions dependency update PRs remain open for review. No dependency PR was merged and no production service configuration or data was changed.
+- No additional application-code change was justified by this review; retain the bounded tool surface rather than adding complexity.
