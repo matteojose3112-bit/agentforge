@@ -112,7 +112,7 @@ AgentForge is being developed in small, verifiable milestones. Checkboxes descri
 
 ---
 
-Last reviewed: 2026-12-01
+Last reviewed: 2026-12-25
 
 ## Current direction
 
@@ -150,3 +150,10 @@ The manual GitHub Actions smoke test was dispatched from `main` with model `gpt-
 - The deployed Sales Operations endpoints remain bearer-protected and read-only; the live model/provider round-trip remains blocked by API account credits, while deterministic tools and fake-provider tests remain available.
 - Two GitHub Actions dependency update PRs remain open for review. No dependency PR was merged and no production service configuration or data was changed.
 - No additional application-code change was justified by this review; retain the bounded tool surface rather than adding complexity.
+
+## Maintenance review — 2026-12-25
+
+- Confirmed the latest `main` CI run (#218) and Pages deployment run (#89) passed on commit `c7377e9`.
+- The live provider-backed model/tool validation remains outstanding because the last recorded attempt reached the OpenAI API but was blocked by unavailable account credits; no new paid attempt was made.
+- Dependency update PRs #24 and #25 remain open for review and were not merged.
+- No additional application-code change was justified; retain the read-only workflow and default-deny permission boundaries.
