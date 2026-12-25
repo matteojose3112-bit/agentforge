@@ -244,3 +244,11 @@ The deployed Go API and read-only Sales Operations workspace remain bounded by e
 - The deployed Sales Operations endpoints remain bearer-protected and read-only; the live model/provider round-trip remains blocked by API account credits, while deterministic tools and fake-provider tests remain available.
 - Two GitHub Actions dependency update PRs remain open for review. No dependency PR was merged and no production service configuration or data was changed.
 - No additional application-code change was justified by this review; retain the bounded tool surface rather than adding complexity.
+
+## Maintenance review — 2026-12-25
+
+- Rechecked the repository's current documentation, Go module, CI workflow, latest Actions runs, and open dependency-update PRs.
+- The latest `main` CI run (#218) passed on commit `c7377e9`; the Pages deployment run (#89) also passed for the same commit.
+- The live provider-backed model/tool cycle remains blocked by the previously recorded OpenAI API credit limitation; no paid provider request was made during this review.
+- Dependency update PRs #24 and #25 remain open and were not merged. No production service, secrets, or deployed data were changed.
+- No application-code change was justified by this review; preserve the current bounded, read-only tool surface.
