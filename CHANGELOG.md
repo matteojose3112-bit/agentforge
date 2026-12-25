@@ -4,6 +4,12 @@ All notable changes to AgentForge are documented here.
 
 ## [Unreleased]
 
+### Maintenance review — 2026-12-25
+- Confirmed the latest `main` Go CI run (#218) and GitHub Pages deployment run (#89) passed on commit `c7377e9`.
+- Kept live provider-backed model/tool validation marked as blocked by the previously recorded API-credit limitation; no paid provider request was made.
+- Reviewed open dependency update PRs #24 and #25; neither was merged as part of this maintenance pass.
+- No application-code or production-service changes were required.
+
 ### Security hardening — 2026-12-20
 - Rendered workspace activity-log messages as text nodes instead of interpolating them into HTML, preventing error or status strings from being interpreted as markup.
 
