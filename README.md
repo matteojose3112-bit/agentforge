@@ -2,6 +2,22 @@
 
 **A lightweight Go runtime for model-driven tool execution and practical workflow automation.**
 
+## Project overview
+
+**Problem:** AI workflows can become difficult to control when model-generated tool requests are allowed to trigger broad or unbounded actions.
+
+**Solution:** AgentForge is a small Go runtime that separates model orchestration from tool execution. Applications explicitly register tools, validate inputs and outputs, and grant permissions; unapproved tool calls are denied by default.
+
+**Who benefits:** Developers building constrained AI assistants, internal workflow tools, data-analysis agents, and auditable model-to-tool integrations.
+
+**Key features:** Provider abstraction; bounded model/tool loop; typed tool registry; default-deny permissions; schema validation; deterministic CSV and sales-operations tools; authenticated read-only HTTP API; fake-provider tests.
+
+**Technologies:** Go 1.23+, standard-library HTTP, JSON Schema subset validation, OpenAI Responses adapter, GitHub Actions, Render, and GitHub Pages.
+
+**Screenshots:** [Open the guided project workspace](https://matteojose3112-bit.github.io/agentforge/). No application screenshots are currently committed to the repository; add current captures of the workspace and a synthetic sales report when the screenshot set is prepared.
+
+
+
 > **Live project site:** [AgentForge on GitHub Pages](https://matteojose3112-bit.github.io/agentforge/) · **Repository:** [GitHub](https://github.com/matteojose3112-bit/agentforge)
 
 > **Project status:** v0.4 read-only Sales Operations workflow implemented and API deployed on Render Free. Early-stage developer project; not production-ready. Authenticated CSV inspection and sales report generation are verified end to end through the deployed workspace. The live provider smoke test was attempted but is currently blocked by the OpenAI API account having no available credits; no successful live model/tool cycle is claimed.
