@@ -14,9 +14,19 @@
 
 **Technologies:** Go 1.23+, standard-library HTTP, JSON Schema subset validation, OpenAI Responses adapter, GitHub Actions, Render, and GitHub Pages.
 
-**Screenshots:** [Open the guided project workspace](https://matteojose3112-bit.github.io/agentforge/). No application screenshots are currently committed to the repository; add current captures of the workspace and a synthetic sales report when the screenshot set is prepared.
+**Screenshots:** [Open the guided project workspace](https://matteojose3112-bit.github.io/agentforge/). Three current application screenshots are included below.
 
 
+
+## Screenshots
+
+The screenshots below show the guided AgentForge workspace and its main application views. Open the [screenshots folder](docs/screenshots/) to view the image files individually.
+
+![AgentForge workspace screenshot 1](docs/screenshots/af%201.png)
+
+![AgentForge workspace screenshot 2](docs/screenshots/af%202.png)
+
+![AgentForge workspace screenshot 3](docs/screenshots/af%203.png)
 
 > **Live project site:** [AgentForge on GitHub Pages](https://matteojose3112-bit.github.io/agentforge/) · **Repository:** [GitHub](https://github.com/matteojose3112-bit/agentforge)
 
