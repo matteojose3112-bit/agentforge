@@ -4,6 +4,11 @@ All notable changes to AgentForge are documented here.
 
 ## [Unreleased]
 
+### Security hardening — 2026-12-27
+- Pinned OpenAI provider requests to the official API endpoint by removing public endpoint configurability, preventing accidental bearer-token disclosure to caller-selected hosts.
+- Kept local provider tests isolated with package-internal endpoint configuration and added a default-endpoint regression test.
+- No live provider request or production configuration change was made.
+
 ### Maintenance review — 2026-12-25
 - Confirmed the latest `main` Go CI run (#218) and GitHub Pages deployment run (#89) passed on commit `c7377e9`.
 - Kept live provider-backed model/tool validation marked as blocked by the previously recorded API-credit limitation; no paid provider request was made.
