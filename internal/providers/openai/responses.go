@@ -19,7 +19,7 @@ const DefaultEndpoint = "https://api.openai.com/v1/responses"
 // Provider implements the AgentForge provider interface using OpenAI's Responses API.
 type Provider struct {
 	APIKey   string
-	Endpoint string
+	endpoint string
 	Client   *http.Client
 }
 
@@ -37,7 +37,7 @@ func New(apiKey string) (*Provider, error) {
 	if strings.Contains(lowerKey, "replace-with-your") || strings.Contains(lowerKey, "your-api-key") || lowerKey == "changeme" || lowerKey == "your_openai_api_key" {
 		return nil, errors.New("OPENAI_API_KEY still contains a template placeholder; replace it with your actual API key")
 	}
-	return &Provider{APIKey: apiKey, Endpoint: DefaultEndpoint, Client: &http.Client{Timeout: 90 * time.Second}}, nil
+	return &Provider{APIKey: apiKey, endpoint: DefaultEndpoint, Client: &http.Client{Timeout: 90 * time.Second}}, nil
 }
 
 type requestBody struct {
@@ -79,7 +79,7 @@ func (p *Provider) Generate(ctx context.Context, request agent.ModelRequest) (ag
 	if p == nil || strings.TrimSpace(p.APIKey) == "" {
 		return agent.ModelResponse{}, errors.New("OpenAI API key is required")
 	}
-	endpoint := p.Endpoint
+	endpoint := p.endpoint
 	if endpoint == "" {
 		endpoint = DefaultEndpoint
 	}
