@@ -112,7 +112,7 @@ AgentForge is being developed in small, verifiable milestones. Checkboxes descri
 
 ---
 
-Last reviewed: 2026-12-25
+Last reviewed: 2026-12-27
 
 ## Current direction
 
@@ -157,3 +157,10 @@ The manual GitHub Actions smoke test was dispatched from `main` with model `gpt-
 - The live provider-backed model/tool validation remains outstanding because the last recorded attempt reached the OpenAI API but was blocked by unavailable account credits; no new paid attempt was made.
 - Dependency update PRs #24 and #25 remain open for review and were not merged.
 - No additional application-code change was justified; retain the read-only workflow and default-deny permission boundaries.
+
+
+## Maintenance review — 2026-12-27
+
+- Restricted the OpenAI provider endpoint to the official API destination; endpoint selection is no longer exposed as a public provider setting.
+- Preserved local HTTP test-server coverage through package-internal test configuration and added a constructor regression test for the default endpoint.
+- Kept the live provider smoke test blocked pending available API credits; no paid request or production configuration change was made.
