@@ -1,18 +1,15 @@
-# Project Screenshots
+# AgentForge Screenshots
 
-Store approved, current screenshots of the application in this directory.
+Current screenshots of the guided AgentForge workspace are stored here and embedded in the [root README](../../README.md).
 
-## Suggested files
+## Files
 
-- `01-overview.png` — primary dashboard or home screen
-- `02-workflow.png` — the main workflow or feature in action
-- `03-details.png` — a useful detail, reporting, settings, or secondary view
+- `af 1.png`
+- `af 2.png`
+- `af 3.png`
 
 ## Screenshot guidelines
 
-- Capture the current version of the project.
-- Use clear, readable images with sensitive information removed.
-- Prefer PNG or WebP; keep file sizes reasonable.
-- Update the project's root README when screenshots are added so the images appear in the project overview.
-
-No screenshots have been added by this placeholder file alone.
+- Keep screenshots representative of the current application.
+- Remove sensitive information before committing images.
+- Update the root README when replacing or adding screenshots.
