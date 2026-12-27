@@ -166,7 +166,7 @@ Go owns orchestration and tool execution. Provider-specific request/response tra
 - API keys are read from environment variables and must not be committed. The repository includes a placeholder `.env.example`; the real `.env` file is ignored by Git, and the CLI does not load dotenv files automatically.
 - Model/tool turns are bounded and provider calls inherit context cancellation.
 - Requests use `store:false`; this does not replace reviewing the provider's applicable data-processing and retention terms.
-- Only OpenAI is implemented today; the provider interface is vendor-neutral.
+- Only OpenAI is implemented today; the provider interface is vendor-neutral. The OpenAI adapter pins authenticated requests to the official API endpoint; callers cannot configure an alternate destination through provider settings.
 - Agent mode includes local echo, text analysis, CSV profiling, CRM lead-pipeline analysis, and sales operations reporting tools. Text analysis accepts at most 256 KiB per call; CSV tools accept at most 1 MiB, 10,000 data rows, and 100 columns.
 - Persistent conversation history, durable task storage, human approval workflows, background workers, and production security review are not implemented.
 - CI does not call a paid live model API. The live smoke test remains a local release check.
