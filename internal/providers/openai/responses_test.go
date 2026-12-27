@@ -25,7 +25,7 @@ func TestProviderSendsResponsesRequestAndParsesToolCall(t *testing.T) {
 		_, _ = w.Write([]byte(`{"output":[{"type":"function_call","call_id":"call-1","name":"echo","arguments":"{\"text\":\"hi\"}"}]}`))
 	}))
 	defer server.Close()
-	provider := &Provider{APIKey:"test-key", Endpoint:server.URL+"/v1/responses", Client:server.Client()}
+	provider := &Provider{APIKey:"test-key", endpoint:server.URL+"/v1/responses", Client:server.Client()}
 	response, err := provider.Generate(context.Background(), agent.ModelRequest{
 		Model:"test-model", Messages:[]agent.Message{{Role:"user", Content:"say hi"}},
 		Tools:[]agent.ToolDefinition{{Name:"echo", Parameters:json.RawMessage(`{"type":"object","properties":{"text":{"type":"string"}},"required":["text"],"additionalProperties":false}`)}},
@@ -40,7 +40,7 @@ func TestProviderReturnsAPIErrorMessage(t *testing.T) {
 		_, _ = w.Write([]byte(`{"error":{"message":"invalid API key"}}`))
 	}))
 	defer server.Close()
-	provider := &Provider{APIKey:"bad", Endpoint:server.URL, Client:server.Client()}
+	provider := &Provider{APIKey:"bad", endpoint:server.URL, Client:server.Client()}
 	_, err := provider.Generate(context.Background(), agent.ModelRequest{Model:"test", Messages:[]agent.Message{{Role:"user", Content:"hello"}}})
 	if err == nil || !strings.Contains(err.Error(), "invalid API key") { t.Fatalf("Generate() error = %v", err) }
 }
@@ -70,6 +70,16 @@ func TestNewRejectsInvalidAPIKeyConfiguration(t *testing.T) {
 				t.Fatalf("New() error = %v, want it to contain %q", err, test.want)
 			}
 		})
+	}
+}
+
+func TestNewPinsDefaultEndpoint(t *testing.T) {
+	provider, err := New("sk-test-example")
+	if err != nil {
+		t.Fatalf("New() error = %v", err)
+	}
+	if provider.endpoint != DefaultEndpoint {
+		t.Fatalf("provider endpoint = %q, want %q", provider.endpoint, DefaultEndpoint)
 	}
 }
 
