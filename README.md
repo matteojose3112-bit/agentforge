@@ -61,7 +61,7 @@ The v0.4.0 development runtime and read-only Sales Operations workflow are imple
 - Local echo tool for a complete first tool-call cycle.
 - Read-only text analysis tool for word, Unicode character, line, and estimated reading-time metrics.
 - Bounded CSV analysis for row/column counts, missing cells, and numeric-column summaries.
-- Read-only CRM CSV inspection with sample values and an enforced new-user-turn checkpoint before sales report generation.
+- Read-only CRM CSV inspection with deterministic stage, deal-value, and lead-source mapping suggestions, explicit high/medium/low confidence labels, and an enforced operator-confirmation checkpoint before sales report generation.
 - CRM lead-pipeline analysis for won/lost/open counts, closed-lead win rate, pipeline value, missing fields, and stage/source breakdowns.
 - Read-only sales operations report combining deterministic pipeline metrics with rule-based observations and follow-up recommendations.
 - Unit tests, Go vet, and GitHub Actions CI.
