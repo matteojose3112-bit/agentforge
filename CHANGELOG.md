@@ -1,3 +1,9 @@
+## 2026-12-29 — Repository verification refresh
+
+- Verified current `main` commit `a6297d69778ae3dece6d3b105eab1a35345e7bd1` passed Go CI [run #246](https://github.com/matteojose3112-bit/agentforge/actions/runs/52424382837) and Pages deployment [run #117](https://github.com/matteojose3112-bit/agentforge/actions/runs/52424381692).
+- Reaffirmed that `docs/MANUAL_QA.md` is a prepared human test plan, not completed manual QA evidence.
+- The live provider-backed model/tool cycle remains blocked by unavailable API credits; no paid request or production configuration change was made.
+
 # Changelog
 
 All notable changes to AgentForge are documented here.
