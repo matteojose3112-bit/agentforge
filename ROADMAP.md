@@ -70,7 +70,7 @@ AgentForge is being developed in small, verifiable milestones. Checkboxes descri
 
 ### Phase 3 — Evaluate and demonstrate
 - [x] Add synthetic baseline fixtures for healthy, weak, incomplete, and zero-record pipelines, with expected metric summaries documented in `docs/SALES_OPS_EVALUATION.md`.
-- [ ] Add repeatable evaluation fixtures for multiple pipeline shapes, expected metrics, grounded recommendations, malformed input, and permission denial.
+- [x] Add repeatable evaluation fixtures for multiple pipeline shapes, expected metrics, grounded recommendations, malformed input, and permission denial. Fixture-backed report metrics/recommendations and invalid-input/permission-denial behavior are covered by the Go regression suite.
 - [x] Add deterministic unit tests for report metrics, recommendation triggers, unavailable win-rate context, schema validity, and invalid input.
 - [x] Add fixture-backed regression tests that execute all four synthetic scenarios and assert pipeline/report metrics plus selected recommendation triggers.
 - [x] Add fake-provider model-loop tests for CSV inspection and sales report calls, tool-result handoff, final responses, deterministic report output, and report permission denial; CI remains API-cost-free.
@@ -82,7 +82,7 @@ AgentForge is being developed in small, verifiable milestones. Checkboxes descri
 - [x] Verify the live `/healthz` endpoint returns HTTP 200 and unauthenticated `/api/inspect` and `/api/report` requests are rejected with HTTP 401.
 - [x] Verify authenticated `/api/inspect` requests with the sample CRM CSV through the deployed GitHub Pages workspace and live Render Go API.
 - [x] Verify authenticated `/api/report` generation through the deployed GitHub Pages workspace and live Render Go API.
-- [ ] Capture genuine screenshots or a short recording of the working demo for the portfolio.
+- [x] Capture genuine screenshots or a short recording of the working demo for the portfolio. Three workspace screenshots are committed under `docs/screenshots/` and embedded in the root README.
 - [ ] Run the live provider smoke test when an API key and a suitable low-cost model are available.
 
 ### Phase 4 — Human control and state (only after the workflow proves useful)
@@ -112,13 +112,13 @@ AgentForge is being developed in small, verifiable milestones. Checkboxes descri
 
 ---
 
-Last reviewed: 2026-12-27
+Last reviewed: 2026-12-28
 
 ## Current direction
 
 **Implemented baseline:** v0.4.0 development runtime and read-only Sales Operations workflow.
 
-**Outstanding validation:** genuine portfolio screenshots or a short recording, and the live provider-backed model/tool smoke test before release-candidate evidence.
+**Outstanding validation:** the live provider-backed model/tool smoke test before release-candidate evidence. Three portfolio screenshots are now committed and embedded in the README.
 
 **Recently completed usability polish:** the CLI now has structured help output (`-h`/`-help`), clearer flag descriptions, safety notes, direct/agent-mode examples, explicit guidance that structured tools expect JSON while `echo` accepts plain text, and a quick-start `-version` command that displays version/build metadata. A placeholder-only `.env.example` documents the OpenAI credential variable; the CLI still reads credentials from the process environment and does not auto-load dotenv files. Agent startup now rejects missing keys, untouched placeholders, `Bearer ` prefixes, and whitespace before attempting a provider request; remote key validity remains an API-side check.
 
@@ -127,7 +127,7 @@ Last reviewed: 2026-12-27
 
 ## Maintenance review — 2026-11-27
 
-Reconciled milestone checkboxes with the current implementation. Fixture-backed evaluation, fake-provider model-loop tests, the reproducible CLI demo, and authenticated live API report generation are complete. Only genuine portfolio capture and the live provider-backed smoke test remain open for v0.4. Automated fake-provider tests do not satisfy the live-provider release gate.
+Reconciled milestone checkboxes with the current implementation. Fixture-backed evaluation, fake-provider model-loop tests, the reproducible CLI demo, and authenticated live API report generation are complete. The live provider-backed smoke test remains open for v0.4; three workspace screenshots are now committed and embedded in the README. Automated fake-provider tests do not satisfy the live-provider release gate.
 
 
 ## Live provider validation update — 2026-12-01
