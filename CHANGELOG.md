@@ -4,6 +4,11 @@ All notable changes to AgentForge are documented here.
 
 ## [Unreleased]
 
+### Portfolio evidence and evaluation coverage — 2026-12-28
+- Recorded the three committed AgentForge workspace screenshots as complete portfolio evidence; the root README embeds all three images.
+- Reconciled the v0.4 roadmap with the existing fixture-backed evaluation suite covering healthy, weak, incomplete, and edge-case pipelines, including deterministic metrics and grounded recommendations.
+- Kept live provider-backed model/tool validation blocked pending available OpenAI API credits; no paid request or production configuration change was made.
+
 ### Security hardening — 2026-12-27
 - Pinned OpenAI provider requests to the official API endpoint by removing public endpoint configurability, preventing accidental bearer-token disclosure to caller-selected hosts.
 - Kept local provider tests isolated with package-internal endpoint configuration and added a default-endpoint regression test.
