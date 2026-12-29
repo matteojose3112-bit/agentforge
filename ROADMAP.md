@@ -66,7 +66,7 @@ AgentForge is being developed in small, verifiable milestones. Checkboxes descri
 - [x] Document the operator-confirmed mapping sequence and separate inspection/report permissions.
 - [x] Enforce a new user-turn checkpoint between CSV inspection and sales report generation, with tests for same-response blocking.
 - [x] Document that the operator must confirm mappings and re-supply the CSV in the next CLI run.
-- [ ] Improve mapping suggestions with deterministic header/value heuristics and explicit confidence levels.
+- [x] Add deterministic browser-workspace mapping suggestions for stage, deal value, and lead source using header/value heuristics, with high/medium/low confidence labels, evidence explanations, and operator review before confirmation.
 
 ### Phase 3 — Evaluate and demonstrate
 - [x] Add synthetic baseline fixtures for healthy, weak, incomplete, and zero-record pipelines, with expected metric summaries documented in `docs/SALES_OPS_EVALUATION.md`.
