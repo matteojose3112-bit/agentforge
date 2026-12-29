@@ -175,3 +175,14 @@ The manual GitHub Actions smoke test was dispatched from `main` with model `gpt-
 - Reconciled the current-direction summary with the committed portfolio screenshots and deterministic CSV mapping milestone; removed the stale statement that screenshots are still a future priority.
 - Added [docs/MANUAL_QA.md](docs/MANUAL_QA.md) as a structured browser, mapping, report, responsive, and accessibility test plan. The checklist is prepared, but no manual browser QA is claimed as complete.
 - The live provider-backed model/tool smoke test remains blocked pending available OpenAI API credits. No paid provider request, production configuration change, or customer-data operation was made.
+
+
+## Maintenance review — 2026-12-29
+
+- [x] Verify current `main` commit `a6297d69778ae3dece6d3b105eab1a35345e7bd1` passed Go CI [run #246](https://github.com/matteojose3112-bit/agentforge/actions/runs/52424382837).
+- [x] Verify GitHub Pages deployment [run #117](https://github.com/matteojose3112-bit/agentforge/actions/runs/52424381692) succeeded for the same commit.
+- [x] Keep the guided-workspace manual QA checklist available at `docs/MANUAL_QA.md`.
+- [ ] Complete and record manual browser, CSV upload/mapping, keyboard, responsive, and accessibility checks.
+- [ ] Complete a live provider-backed model/tool cycle only when valid OpenAI API credits are available; the last recorded attempt was blocked by HTTP 429 due to unavailable credits.
+
+The Go CI and Pages deployment do not substitute for manual workspace QA or live provider validation. The API remains read-only and bounded by default-deny tool permissions.
