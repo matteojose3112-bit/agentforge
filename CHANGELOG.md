@@ -4,6 +4,11 @@ All notable changes to AgentForge are documented here.
 
 ## [Unreleased]
 
+### Guided workspace manual QA preparation — 2026-12-28
+- Added `docs/MANUAL_QA.md` with a human-run checklist for CSV upload/inspection, deterministic mapping suggestions, confidence and conflict handling, operator confirmation, report output, API failure handling, responsive layouts, and accessibility.
+- Reconciled the roadmap's current-direction summary with the already committed screenshots and mapping feature; the manual browser pass remains an open validation gate and is not represented as completed.
+- Kept the live provider-backed model/tool smoke test separate and outstanding pending available OpenAI API credits.
+
 ### Deterministic CRM field-mapping suggestions — 2026-12-28
 - Added local, deterministic header and sample-value heuristics for likely stage, deal-value, and lead-source columns in the guided workspace.
 - Displayed high/medium/low confidence and the evidence behind each suggestion; low-confidence suggestions remain unselected.
