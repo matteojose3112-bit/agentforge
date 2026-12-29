@@ -39,7 +39,7 @@ For a real export, place the CSV contents in the `csv` field of a local JSON pay
 6. Only after confirmation, call `sales_ops_report` with the original CSV and confirmed mapping.
 7. Present the deterministic report and disclose any missing fields or limitations.
 
-The inspector provides evidence, not an automatic mapping decision. Column mapping remains an operator-confirmed step. The report tool remains read-only and calculates metrics independently of any model-generated explanation.
+The Go `csv_inspect` tool provides structural evidence; the guided browser workspace additionally applies deterministic header and sample-value heuristics to suggest likely stage, deal-value, and lead-source columns. Each suggestion is labeled high, medium, or low confidence and includes the evidence behind it. Low-confidence suggestions are left unselected. These are hints, not an automatic mapping decision: operators can change every selection and must explicitly confirm the mapping and exact won/lost labels before the report is unlocked. The heuristics run locally in the workspace and do not require a model call. The report tool remains read-only and calculates metrics independently of any model-generated explanation.
 
 ## Enforced confirmation checkpoint
 
