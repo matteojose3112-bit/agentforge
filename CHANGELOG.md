@@ -4,6 +4,12 @@ All notable changes to AgentForge are documented here.
 
 ## [Unreleased]
 
+### Deterministic CRM field-mapping suggestions — 2026-12-28
+- Added local, deterministic header and sample-value heuristics for likely stage, deal-value, and lead-source columns in the guided workspace.
+- Displayed high/medium/low confidence and the evidence behind each suggestion; low-confidence suggestions remain unselected.
+- Preserved editable mappings and the explicit operator-confirmation checkpoint before report generation. No model call, API contract change, production configuration change, or external action is required.
+
+
 ### Portfolio evidence and evaluation coverage — 2026-12-28
 - Recorded the three committed AgentForge workspace screenshots as complete portfolio evidence; the root README embeds all three images.
 - Reconciled the v0.4 roadmap with the existing fixture-backed evaluation suite covering healthy, weak, incomplete, and edge-case pipelines, including deterministic metrics and grounded recommendations.
