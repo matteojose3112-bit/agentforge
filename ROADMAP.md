@@ -84,6 +84,7 @@ AgentForge is being developed in small, verifiable milestones. Checkboxes descri
 - [x] Verify authenticated `/api/report` generation through the deployed GitHub Pages workspace and live Render Go API.
 - [x] Capture genuine screenshots or a short recording of the working demo for the portfolio. Three workspace screenshots are committed under `docs/screenshots/` and embedded in the root README.
 - [ ] Run the live provider smoke test when an API key and a suitable low-cost model are available.
+- [ ] Complete and record the browser-based workspace pass in [docs/MANUAL_QA.md](docs/MANUAL_QA.md); the checklist is prepared, but manual QA has not yet been performed.
 
 ### Phase 4 — Human control and state (only after the workflow proves useful)
 - [ ] Design an approval interface/checkpoint before introducing any action with external side effects.
@@ -116,13 +117,16 @@ Last reviewed: 2026-12-28
 
 ## Current direction
 
-**Implemented baseline:** v0.4.0 development runtime and read-only Sales Operations workflow.
+**Implemented baseline:** v0.4.0 development runtime and read-only Sales Operations workflow. Deterministic CSV mapping suggestions, confidence explanations, operator review, fixture-backed evaluation, fake-provider loop tests, and three portfolio screenshots are implemented and documented.
 
-**Outstanding validation:** the live provider-backed model/tool smoke test before release-candidate evidence. Three portfolio screenshots are now committed and embedded in the README.
+**Outstanding validation gates:**
+- Complete the browser-based upload → inspect → map → confirm → report workflow and responsive/accessibility pass using [docs/MANUAL_QA.md](docs/MANUAL_QA.md). The checklist is prepared; the manual pass is not yet recorded as complete.
+- Complete a genuine provider-backed model/tool round trip when API credits are available. The last recorded attempt reached OpenAI but returned HTTP 429 because the account had no credits. Fake-provider tests do not satisfy this gate.
+- Review release evidence only after the applicable validation gates are complete; do not tag a release candidate or describe the project as production-ready prematurely.
 
-**Recently completed usability polish:** the CLI now has structured help output (`-h`/`-help`), clearer flag descriptions, safety notes, direct/agent-mode examples, explicit guidance that structured tools expect JSON while `echo` accepts plain text, and a quick-start `-version` command that displays version/build metadata. A placeholder-only `.env.example` documents the OpenAI credential variable; the CLI still reads credentials from the process environment and does not auto-load dotenv files. Agent startup now rejects missing keys, untouched placeholders, `Bearer ` prefixes, and whitespace before attempting a provider request; remote key validity remains an API-side check.
+**Recent usability and security work:** the CLI has structured help, explicit input-format guidance, version/build metadata, and local credential sanity checks. The OpenAI adapter pins authenticated requests to the official API endpoint. The guided workspace offers deterministic stage, deal-value, and lead-source mapping suggestions with high/medium/low confidence, visible evidence, editable selections, and mandatory operator confirmation.
 
-**Active development target:** v0.4 AI Sales Operations Assistant. The HTTP API is deployed on Render Free, tracks `main`, and the workspace is connected to its configurable API boundary. Live checks confirm the service health endpoint responds successfully, both data-processing endpoints enforce bearer authentication, and authenticated sample CSV inspection and report generation both succeed from the browser workspace. PR #10 (merged to `main`) strengthened the report API contract tests, including key report metrics, required report sections, and bearer-token enforcement. The workflow has synthetic evaluation datasets, deterministic acceptance criteria, a runtime-enforced new-turn checkpoint, and a guided workspace—not a generic dashboard. Fake-provider model-loop coverage is now implemented for CSV inspection and sales report execution, tool-result handoff, final responses, deterministic report output, and report permission denial. The reproducible no-key CLI demo is now documented in `docs/CLI_DEMO.md`, covering the healthy, weak, incomplete, and edge-case synthetic fixtures with expected baseline metrics. Next priorities are genuine portfolio screenshots or a short recording, followed by the live provider smoke test and release-candidate review.
+**Verified workflow boundary:** authenticated CSV inspection and deterministic report generation have previously been exercised through the published workspace and deployed read-only Go API. The API exposes no CRM writes or outbound actions. Current automated checks cover Go tests, vet, CLI/API builds, and workspace JavaScript syntax; they do not replace real-browser manual QA.
 
 
 ## Maintenance review — 2026-11-27
@@ -164,3 +168,10 @@ The manual GitHub Actions smoke test was dispatched from `main` with model `gpt-
 - Restricted the OpenAI provider endpoint to the official API destination; endpoint selection is no longer exposed as a public provider setting.
 - Preserved local HTTP test-server coverage through package-internal test configuration and added a constructor regression test for the default endpoint.
 - Kept the live provider smoke test blocked pending available API credits; no paid request or production configuration change was made.
+
+
+## Maintenance review — 2026-12-28
+
+- Reconciled the current-direction summary with the committed portfolio screenshots and deterministic CSV mapping milestone; removed the stale statement that screenshots are still a future priority.
+- Added [docs/MANUAL_QA.md](docs/MANUAL_QA.md) as a structured browser, mapping, report, responsive, and accessibility test plan. The checklist is prepared, but no manual browser QA is claimed as complete.
+- The live provider-backed model/tool smoke test remains blocked pending available OpenAI API credits. No paid provider request, production configuration change, or customer-data operation was made.
