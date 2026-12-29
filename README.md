@@ -274,7 +274,7 @@ The deployed Go API and read-only Sales Operations workspace remain bounded by e
 ## Maintenance review — 2026-12-25
 
 - Rechecked the repository's current documentation, Go module, CI workflow, latest Actions runs, and open dependency-update PRs.
-- The latest `main` CI run (#218) passed on commit `c7377e9`; the Pages deployment run (#89) also passed for the same commit.
+- The latest recorded `main` Go CI run [#246](https://github.com/matteojose3112-bit/agentforge/actions/runs/52424382837) passed on commit `a6297d69778ae3dece6d3b105eab1a35345e7bd1`; the Pages deployment run [#117](https://github.com/matteojose3112-bit/agentforge/actions/runs/52424381692) also succeeded for the same commit.
 - The live provider-backed model/tool cycle remains blocked by the previously recorded OpenAI API credit limitation; no paid provider request was made during this review.
 - Dependency update PRs #24 and #25 remain open and were not merged. No production service, secrets, or deployed data were changed.
 - No application-code change was justified by this review; preserve the current bounded, read-only tool surface.
